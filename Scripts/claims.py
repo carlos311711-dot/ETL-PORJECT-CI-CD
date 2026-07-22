@@ -9,7 +9,7 @@ spark = SparkSession.builder \
 # configurar variables
 BUCKET_NAME = "healthcare-bucket-22032025"
 CLAIMS_BUCKET_PATH = f"gs://{BUCKET_NAME}/landing/claims/*.csv"
-BQ_TABLE = "avd-databricks-demo.bronze_dataset.claims"
+BQ_TABLE = "project-d92eee7b-8c90-4381-b63.bronze_dataset.claims"
 TEMP_GCS_BUCKET = f"{BUCKET_NAME}/temp/"
 
 # leer desde el origen de reclamaciones (claims)
