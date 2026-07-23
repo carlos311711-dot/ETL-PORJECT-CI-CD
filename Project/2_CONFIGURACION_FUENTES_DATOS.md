@@ -139,12 +139,12 @@ CREATE TABLE IF NOT EXISTS transactions (
 Google Cloud Storage actuará como nuestra zona de almacenamiento intermedio (Data Lake).
 
 1. Ve a **Google Cloud Storage** y haz clic en **Crear Bucket**.
-2. Nombra tu bucket de forma única a nivel mundial, por ejemplo: `healthcare-bucket-22032025`.
+2. Nombra tu bucket de forma única a nivel mundial, por ejemplo: `healthcare-bucket-15032025`.
 3. Selecciona una región única (`us-central1`) y tipo de almacenamiento estándar.
 4. Crea la siguiente jerarquía de carpetas dentro del bucket:
 
 ```text
-healthcare-bucket-22032025/
+healthcare-bucket-15032025/
 ├── configs/            <-- Almacenará los metadatos de configuración ETL
 ├── data/               <-- Contiene los archivos CSV temporales para cargar a SQL
 │   ├── hospital/       <-- Archivos CSV del Hospital A
@@ -168,7 +168,7 @@ Para simular un sistema en uso real con registros históricos, importaremos dato
    - Sube los archivos de Hospital B a `data/hospitalB/`
 2. Ve a la consola de **Cloud SQL**, selecciona la instancia `hospital-a` y haz clic en **Importar**.
 3. Configura los parámetros de importación:
-   - **Ruta de origen de GCS:** Selecciona el archivo correspondiente en el bucket (ej. `gs://healthcare-bucket-22032025/data/hospital/departments.csv`).
+   - **Ruta de origen de GCS:** Selecciona el archivo correspondiente en el bucket (ej. `gs://healthcare-bucket-15032025/data/hospital/departments.csv`).
    - **Formato:** CSV.
    - **Base de datos:** `hospital_a_db`.
    - **Tabla de destino:** `departments`.
@@ -184,7 +184,7 @@ SELECT * FROM patients LIMIT 5;
 
 ## Paso 5: Configuración del Control por Metadatos (load_config.csv)
 
-El pipeline de extracción se rige por un enfoque basado en metadatos. En lugar de cablear en el código PySpark qué tablas cargar de forma completa o incremental, usamos un archivo CSV de control almacenado en `gs://healthcare-bucket-22032025/configs/load_config.csv`.
+El pipeline de extracción se rige por un enfoque basado en metadatos. En lugar de cablear en el código PySpark qué tablas cargar de forma completa o incremental, usamos un archivo CSV de control almacenado en `gs://healthcare-bucket-15032025/configs/load_config.csv`.
 
 ### Contenido Estándar de `load_config.csv`:
 ```csv
@@ -219,8 +219,8 @@ Adicionalmente a los datos relacionales de los hospitales (EMR), el negocio requ
 1. **Reclamaciones (Claims):**
    - El cliente de negocio genera archivos CSV mensuales de reclamaciones.
    - Sube estos archivos manualmente (o vía SFTP automatizado) en la carpeta de aterrizaje:
-     `gs://healthcare-bucket-22032025/landing/claims/` (ej. `claims_hospital1_june2026.csv` y `claims_hospital2_june2026.csv`).
+     `gs://healthcare-bucket-15032025/landing/claims/` (ej. `claims_hospital1_june2026.csv` y `claims_hospital2_june2026.csv`).
 2. **Catálogo de Códigos CPT:**
    - Sube el archivo CSV estático de correspondencia de códigos médicos y clínicos a la ruta:
-     `gs://healthcare-bucket-22032025/landing/cptcodes/cptcodes.csv`.
+     `gs://healthcare-bucket-15032025/landing/cptcodes/cptcodes.csv`.
    - Este archivo no varía a menos que se publique una nueva versión oficial de terminologías médicas.

@@ -118,7 +118,7 @@ spark = SparkSession.builder \
     .getOrCreate()
 
 # 3. Configuración de GCS Bucket y Rutas
-GCS_BUCKET = "healthcare-bucket-22032025"
+GCS_BUCKET = "healthcare-bucket-15032025"
 HOSPITAL_NAME = "hospital-a"
 LANDING_PATH = f"gs://{GCS_BUCKET}/landing/{HOSPITAL_NAME}/"
 

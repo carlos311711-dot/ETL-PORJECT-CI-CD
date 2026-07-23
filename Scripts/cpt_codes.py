@@ -6,7 +6,7 @@ spark = SparkSession.builder \
                     .getOrCreate()
 
 # configurar variables
-BUCKET_NAME = "healthcare-bucket-22032025"
+BUCKET_NAME = "healthcare-bucket-15032025"
 CPT_BUCKET_PATH = f"gs://{BUCKET_NAME}/landing/cptcodes/*.csv"
 BQ_TABLE = "project-d92eee7b-8c90-4381-b63.bronze_dataset.cpt_codes"
 TEMP_GCS_BUCKET = f"{BUCKET_NAME}/temp/"

@@ -87,4 +87,4 @@ df = spark.createDataFrame(icd_codes, schema=schema)
 # df.show()
 
 # Guardar en Parquet
-df.write.format("parquet").mode("append").save("gs://healthcare-bucket-22032025/landing/icd_codes/")
+df.write.format("parquet").mode("append").save("gs://healthcare-bucket-15032025/landing/icd_codes/")
